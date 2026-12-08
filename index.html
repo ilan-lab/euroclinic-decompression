@@ -235,6 +235,15 @@ body{padding-bottom:76px}
 @media (max-width:380px){.top-call .txt{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1128725176695961');
+fbq('track','PageView',{},{eventID:(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)})});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1128725176695961&ev=PageView&noscript=1" alt=""></noscript>
+<script src="/meta-track.js" defer></script>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <a class="skip" href="#main">דלג לתוכן</a>
@@ -696,6 +705,10 @@ body{padding-bottom:76px}
     // -----------------------------------------------------------------------
 
     // 1) email the lead (async, does not block), 2) open WhatsApp right away, inside the click/submit gesture
+    // Meta Pixel: Lead (UUID eventID inside igMetaTrack, reusable later for Conversions API dedup).
+    // Fired before WhatsApp opens. WhatsApp opens in a NEW tab, so this page stays alive and the pixel request is delivered.
+    // No health details (pain type) are sent to Meta on purpose.
+    try { if (window.igMetaTrack) window.igMetaTrack("Lead", { content_name: "landing_form", branch: data.branch }); } catch (errPx) {}
     sendLeadEmail(data);
 
     var msg = DEFAULT_MSG + "\n" +
