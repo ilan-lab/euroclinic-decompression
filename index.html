@@ -235,6 +235,9 @@ body{padding-bottom:76px}
 @media (max-width:380px){.top-call .txt{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
+<!-- Meta Pixel Code (loads only after cookie consent; see meta-track.js) -->
+<script src="/meta-track.js" data-pixel="1128725176695961" data-theme="euro" data-lang="he"></script>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <a class="skip" href="#main">דלג לתוכן</a>
@@ -696,6 +699,10 @@ body{padding-bottom:76px}
     // -----------------------------------------------------------------------
 
     // 1) email the lead (async, does not block), 2) open WhatsApp right away, inside the click/submit gesture
+    // Meta Pixel: Lead (UUID eventID inside igMetaTrack, reusable later for Conversions API dedup).
+    // Fired before WhatsApp opens. WhatsApp opens in a NEW tab, so this page stays alive and the pixel request is delivered.
+    // No health details (pain type) are sent to Meta on purpose.
+    try { if (window.igMetaTrack) window.igMetaTrack("Lead", { content_name: "landing_form", branch: data.branch }); } catch (errPx) {}
     sendLeadEmail(data);
 
     var msg = DEFAULT_MSG + "\n" +
